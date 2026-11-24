@@ -1,11 +1,37 @@
-import Link from "next/link";
+// app/Project/Date/page.tsx   (یا مسیر دلخواهت)
+
 import Header from "@/componen/header";
-export default function Date() {
+
+async function saveAppointment(formData: FormData) {
+  "use server";
+
+  const date = formData.get('date');
+  const time = formData.get('time');
+
+  const res = await fetch("http://localhost:8000/api/appointment", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+    },
+    body: JSON.stringify({
+      date,
+      time,
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error("ثبت نوبت با خطا مواجه شد!");
+  }
+}
+
+export default function DateSelection() {
   return (
     <>
       <div className="sticky top-0">
         <Header />
       </div>
+
       <div className="min-h-screen bg-[#E8F0FE] py-12 px-4">
         <div className="max-w-3xl mx-auto">
 
@@ -17,7 +43,7 @@ export default function Date() {
 
           <div className="bg-white rounded-2xl shadow-lg p-8 md:p-10">
 
-            <form className="space-y-8">
+            <form action={saveAppointment} className="space-y-8">
 
               {/* انتخاب تاریخ */}
               <div>
@@ -26,6 +52,8 @@ export default function Date() {
                 </label>
                 <input
                   type="date"
+                  name="date"
+                  required
                   className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] text-lg"
                 />
               </div>
@@ -47,6 +75,7 @@ export default function Date() {
                         type="radio"
                         name="time"
                         value={time}
+                        required
                         className="peer hidden"
                       />
                       <div className="peer-checked:bg-[#1E3A5F] peer-checked:text-white border border-gray-300 hover:border-[#1E3A5F] text-center py-3 rounded-xl transition-all">
