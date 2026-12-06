@@ -87,7 +87,7 @@ export default function DateSelection() {
               </div>
 
               {/* خلاصه نوبت */}
-              <div className="bg-[#E8F0FE] rounded-xl p-6">
+              {/* <div className="bg-[#E8F0FE] rounded-xl p-6">
                 <h3 className="font-semibold text-[#1E3A5F] mb-4">خلاصه نوبت</h3>
                 <div className="space-y-2 text-sm text-gray-700">
                   <div className="flex justify-between">
@@ -107,7 +107,7 @@ export default function DateSelection() {
                     <span className="font-medium">---</span>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* دکمه ثبت نوبت */}
               <button
